@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Story of 49555 EID — a 20-year journey of transformation, delivery, and leadership.">
+  <title>Story of 49555 EID</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --ink: #081a2d;
+      --navy: #0c2846;
+      --navy-deep: #061624;
+      --slate: #496077;
+      --mist: #e8eef3;
+      --paper: #f7f8fa;
+      --white: #ffffff;
+      --teal: #0ca6a6;
+      --teal-pale: #d9f2ef;
+      --gold: #d6a94c;
+      --gold-pale: #f8efd9;
+      --line: rgba(22, 53, 80, .14);
+      --shadow: 0 24px 70px rgba(7, 29, 50, .13);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Manrope", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .scroll-meter {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      box-shadow: 0 1px 12px rgba(12, 166, 166, .6);
+    }
+
+    .site-nav {
+      position: fixed;
+      z-index: 10;
+      top: 18px;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1140px, calc(100% - 36px));
+      padding: 11px 14px 11px 20px;
+      color: var(--white);
+      transform: translateX(-50%);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      background: rgba(7, 25, 43, .62);
+      backdrop-filter: blur(15px);
+      transition: background .3s, box-shadow .3s;
+    }
+    .site-nav.scrolled {
+      background: rgba(6, 22, 36, .91);
+      box-shadow: 0 12px 32px rgba(0,0,0,.18);
+    }
+    .brand {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      font-size: .77rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .brand-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      color: var(--navy);
+      font-size: .72rem;
+      letter-spacing: 0;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .nav-links { display: flex; gap: 4px; align-items: center; }
+    .nav-links a {
+      padding: 8px 11px;
+      color: rgba(255,255,255,.72);
+      font-size: .72rem;
+      font-weight: 700;
+      border-radius: 99px;
+      transition: background .2s, color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: white; background: rgba(255,255,255,.14); }
+
+    .section { position: relative; padding: 126px max(7vw, 28px); }
+    .section-inner { width: min(1120px, 100%); margin: auto; }
+    .eyebrow {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 0 0 20px;
+      color: var(--teal);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 28px; height: 2px; content: ""; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, .quote { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
+    h1 {
+      max-width: 860px;
+      margin-bottom: 22px;
+      font-size: clamp(3.4rem, 7.5vw, 7rem);
+      line-height: .96;
+      letter-spacing: -.055em;
+    }
+    h2 {
+      max-width: 620px;
+      margin-bottom: 24px;
+      font-size: clamp(2.35rem, 4.4vw, 4.35rem);
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+    h3 { margin-bottom: 10px; font-size: 1.04rem; line-height: 1.35; }
+    .lede { max-width: 650px; color: var(--slate); font-size: 1.1rem; line-height: 1.85; }
+    .gold { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      min-height: 810px;
+      align-items: flex-end;
+      padding-top: 150px;
+      padding-bottom: 78px;
+      color: white;
+      isolation: isolate;
+      background: var(--navy-deep);
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      content: "";
+      background:
+        radial-gradient(circle at 82% 23%, rgba(12,166,166,.25), transparent 19%),
+        radial-gradient(circle at 21% 86%, rgba(214,169,76,.22), transparent 27%),
+        linear-gradient(125deg, #061426 5%, #0a3153 55%, #061b2c 100%);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      opacity: .28;
+      background-image: linear-gradient(rgba(255,255,255,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.11) 1px, transparent 1px);
+      background-size: 76px 76px;
+      mask-image: linear-gradient(to bottom, transparent, black 38%, transparent 94%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 50px; align-items: end; }
+    .hero .eyebrow { color: #77d9d4; }
+    .hero .lede { color: rgba(255,255,255,.8); }
+    .hero-meta {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      margin-top: 40px;
+      color: rgba(255,255,255,.74);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero-meta span + span { padding-left: 26px; border-left: 1px solid rgba(255,255,255,.25); }
+    .hero-portrait {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 324px);
+      aspect-ratio: .79;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 170px 170px 20px 20px;
+      background: rgba(255,255,255,.08);
+      box-shadow: var(--shadow);
+      transform: rotate(3deg);
+    }
+    .hero-portrait::before {
+      position: absolute;
+      z-index: -1;
+      top: -15px;
+      right: 50px;
+      width: 126px;
+      height: 126px;
+      content: "";
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+    }
+    .hero-portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 160px 160px 13px 13px; filter: saturate(.8) contrast(1.05); }
+    .portrait-caption { position: absolute; right: -17px; bottom: 28px; padding: 13px 16px; color: var(--navy); font-size: .7rem; font-weight: 800; line-height: 1.35; letter-spacing: .08em; text-transform: uppercase; background: var(--gold); box-shadow: 0 10px 25px rgba(0,0,0,.18); }
+    .scroll-cue { position: absolute; bottom: 28px; left: max(7vw, 28px); display: flex; gap: 10px; align-items: center; color: rgba(255,255,255,.64); font-size: .7rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .scroll-cue::before { width: 35px; height: 1px; content: ""; background: var(--gold); }
+
+    /* Shared chapter layout */
+    .chapter { overflow: hidden; }
+    .chapter-grid { display: grid; grid-template-columns: 104px minmax(0, 1fr) minmax(290px, .78fr); gap: 38px; align-items: start; }
+    .chapter-number { position: sticky; top: 118px; color: rgba(9, 40, 69, .11); font-family: "DM Serif Display", Georgia, serif; font-size: 6rem; line-height: .72; letter-spacing: -.08em; }
+    .chapter-copy { padding-top: 8px; }
+    .chapter-copy .lede { margin-bottom: 28px; }
+    .story-points { display: grid; gap: 0; margin: 34px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .story-points li { display: grid; grid-template-columns: 22px 1fr; gap: 13px; padding: 16px 0; color: #355067; font-size: .91rem; line-height: 1.65; border-bottom: 1px solid var(--line); }
+    .story-points li::before { content: "✦"; color: var(--gold); font-size: .73rem; padding-top: .29em; }
+    .visual-card { position: relative; min-height: 460px; overflow: hidden; border-radius: var(--radius); background: #dce8ef; box-shadow: var(--shadow); }
+    .visual-card img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; transition: transform .65s ease; }
+    .visual-card:hover img { transform: scale(1.045); }
+    .visual-card::after { position: absolute; inset: 0; content: ""; background: linear-gradient(to top, rgba(5,25,44,.78), transparent 55%); }
+    .card-label { position: absolute; z-index: 1; right: 22px; bottom: 22px; left: 22px; color: white; }
+    .card-label b { display: block; font-size: 1rem; }
+    .card-label span { display: block; margin-top: 5px; color: rgba(255,255,255,.75); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .milestone { display: inline-flex; gap: 9px; align-items: center; margin: 2px 0 28px; padding: 8px 11px; color: #35626a; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; border-radius: 4px; background: var(--teal-pale); }
+    .milestone::before { width: 7px; height: 7px; content: ""; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 5px rgba(12,166,166,.13); }
+
+    .foundation { background: white; }
+    .leadership { background: #eef3f6; }
+    .turnaround { color: white; background: var(--navy); }
+    .turnaround .chapter-number { color: rgba(255,255,255,.11); }
+    .turnaround .lede, .turnaround .story-points li { color: rgba(255,255,255,.76); }
+    .turnaround .story-points { border-color: rgba(255,255,255,.18); }
+    .turnaround .story-points li { border-color: rgba(255,255,255,.18); }
+    .turnaround .milestone { color: #f8db9d; background: rgba(214,169,76,.15); }
+    .turnaround .milestone::before { background: var(--gold); box-shadow: 0 0 0 5px rgba(214,169,76,.14); }
+    .turnaround .eyebrow { color: #8adfdb; }
+    .turnaround h2 .gold { color: #f1ca7a; }
+    .turnaround .visual-card { border: 1px solid rgba(255,255,255,.18); }
+
+    /* Turnaround signature metric */
+    .signal { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 33px; }
+    .signal-item { padding: 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: rgba(255,255,255,.06); }
+    .signal-item strong { display: block; color: var(--gold); font-family: "DM Serif Display", Georgia, serif; font-size: 2rem; font-weight: 400; line-height: 1; }
+    .signal-item span { display: block; margin-top: 6px; color: rgba(255,255,255,.72); font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* Modernization */
+    .modernization { padding-bottom: 104px; background: white; }
+    .modern-intro { display: grid; grid-template-columns: 104px 1fr; gap: 38px; margin-bottom: 60px; }
+    .modern-intro .lede { max-width: 690px; }
+    .program-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .program-card { position: relative; min-height: 330px; overflow: hidden; padding: 32px; color: white; border-radius: var(--radius); background: var(--navy); box-shadow: 0 15px 30px rgba(11,38,66,.12); }
+    .program-card::before { position: absolute; top: -60px; right: -55px; width: 230px; height: 230px; content: ""; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; }
+    .program-card::after { position: absolute; top: 25px; right: 25px; width: 11px; height: 11px; content: ""; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 9px rgba(214,169,76,.16); }
+    .program-card.care { background: linear-gradient(135deg, #087e84, #064c62); }
+    .program-card .card-index { color: #91dfd9; font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .program-card h3 { position: relative; z-index: 1; max-width: 360px; margin: 50px 0 12px; font-family: "DM Serif Display", Georgia, serif; font-size: 2.2rem; font-weight: 400; line-height: 1; letter-spacing: -.03em; }
+    .program-card p { position: relative; z-index: 1; max-width: 460px; margin-bottom: 0; color: rgba(255,255,255,.76); font-size: .89rem; line-height: 1.68; }
+    .achievement-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+    .achievement { padding: 20px 18px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcfd; }
+    .achievement .number { display: block; color: var(--teal); font-family: "DM Serif Display", Georgia, serif; font-size: 1.9rem; line-height: 1; }
+    .achievement .label { display: block; margin-top: 7px; color: #587087; font-size: .67rem; font-weight: 800; line-height: 1.4; letter-spacing: .055em; text-transform: uppercase; }
+
+    /* The ask */
+    .ask { position: relative; overflow: hidden; color: var(--ink); background: #f5f0e6; }
+    .ask::before { position: absolute; top: -220px; right: -150px; width: 620px; height: 620px; content: ""; border: 1px solid rgba(214,169,76,.4); border-radius: 50%; box-shadow: 0 0 0 45px rgba(214,169,76,.055), 0 0 0 90px rgba(214,169,76,.035); }
+    .ask-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 104px minmax(0, 1fr) minmax(300px, .8fr); gap: 38px; align-items: center; }
+    .ask .chapter-number { color: rgba(117,85,25,.14); }
+    .ask .eyebrow { color: #aa7a20; }
+    .ask .lede { color: #435d73; }
+    .request-panel { padding: 29px; border: 1px solid rgba(147,110,35,.27); border-radius: var(--radius); background: rgba(255,255,255,.64); box-shadow: 0 22px 45px rgba(80,61,25,.09); backdrop-filter: blur(8px); }
+    .request-panel h3 { margin-bottom: 16px; color: #153354; font-family: "DM Serif Display", Georgia, serif; font-size: 1.7rem; font-weight: 400; letter-spacing: -.02em; }
+    .request-panel p { margin-bottom: 18px; color: #496077; font-size: .88rem; line-height: 1.75; }
+    .request-panel p:last-child { margin-bottom: 0; }
+    .request-panel strong { color: #0b2947; }
+    .request-chip { display: inline-block; margin-bottom: 17px; padding: 7px 10px; color: #825d19; font-size: .67rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; border-radius: 3px; background: var(--gold-pale); }
+
+    /* Closing */
+    .closing { min-height: 700px; display: grid; place-items: center; padding-top: 150px; padding-bottom: 120px; color: white; text-align: center; background: #061827; }
+    .closing::before { position: absolute; inset: 0; content: ""; opacity: .6; background: radial-gradient(ellipse at center, rgba(11,91,112,.6), transparent 46%), linear-gradient(135deg, transparent 49%, rgba(255,255,255,.05) 50%, transparent 51%); background-size: auto, 60px 60px; }
+    .closing-inner { position: relative; z-index: 1; max-width: 890px; }
+    .closing .eyebrow { justify-content: center; color: #88dad5; }
+    .closing h2 { max-width: 820px; margin-right: auto; margin-left: auto; font-size: clamp(3.2rem, 7vw, 6.3rem); }
+    .closing p { max-width: 590px; margin: 0 auto; color: rgba(255,255,255,.75); font-size: 1.04rem; line-height: 1.8; }
+    .signature { display: inline-block; margin-top: 42px; padding-top: 18px; color: #e9c675; font-family: "DM Serif Display", Georgia, serif; font-size: 1.35rem; font-style: italic; border-top: 1px solid rgba(255,255,255,.3); }
+    .back-top { display: inline-flex; gap: 9px; align-items: center; margin-top: 44px; padding: 11px 17px; color: white; font-size: .69rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border: 1px solid rgba(255,255,255,.3); border-radius: 99px; transition: background .2s, color .2s; }
+    .back-top:hover { color: var(--navy); background: white; }
+
+    /* Motion */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal.delay-1 { transition-delay: .12s; }
+    .reveal.delay-2 { transition-delay: .24s; }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    @media (max-width: 850px) {
+      .section { padding: 100px 28px; }
+      .hero { min-height: 770px; }
+      .hero-grid, .chapter-grid, .ask-grid { grid-template-columns: 1fr; gap: 26px; }
+      .hero-portrait { justify-self: start; width: 230px; margin-top: 8px; }
+      .chapter-number { position: static; font-size: 4.5rem; }
+      .chapter-copy { padding-top: 0; }
+      .visual-card { min-height: 360px; max-width: 540px; }
+      .modern-intro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 35px; }
+      .modern-intro .chapter-number { display: none; }
+      .achievement-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .site-nav { width: calc(100% - 22px); padding-left: 13px; }
+      .brand { font-size: .65rem; }
+      .brand-mark { width: 24px; height: 24px; }
+      .nav-links a { display: none; }
+      .nav-links a:last-child { display: block; padding: 7px 10px; }
+      .hero { min-height: 760px; padding-bottom: 65px; }
+      .hero-meta { gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+      .hero-meta span + span { padding-left: 14px; }
+      .scroll-cue { display: none; }
+      .program-grid { grid-template-columns: 1fr; }
+      .program-card { min-height: 285px; }
+      .achievement-row { grid-template-columns: 1fr 1fr; }
+      .ask-grid { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-meter" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="Story navigation">
+    <a class="brand" href="#top" aria-label="Back to beginning"><span class="brand-mark">49</span><span>Story of 49555</span></a>
+    <div class="nav-links">
+      <a href="#foundation">Foundation</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#modernization">Modernization</a>
+      <a href="#next">The next chapter</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="section hero" id="hero">
+      <div class="section-inner hero-grid">
+        <div>
+          <p class="eyebrow reveal">A career narrative · Employee ID 49555</p>
+          <h1 class="reveal delay-1">A story of <span class="gold">building</span> what matters.</h1>
+          <p class="lede reveal delay-2">Thank you for taking a moment to read this. In a period of organizational change, I want to share the journey behind my work: more than two decades spent bringing clarity to complex problems, building capable teams, and delivering transformations that move the business forward.</p>
+          <div class="hero-meta reveal delay-2"><span>20+ years of impact</span><span>Transformation · Operations · Delivery</span></div>
+        </div>
+        <figure class="hero-portrait reveal delay-2">
+          <!-- Replace this image URL with your professional headshot before sharing. -->
+          <img src="https://placehold.co/700x880/193b59/f6f9fb?text=Professional+Headshot" alt="Placeholder for a professional headshot">
+          <figcaption class="portrait-caption">A journey of<br>dedication</figcaption>
+        </figure>
+      </div>
+      <a class="scroll-cue" href="#foundation">Scroll to begin</a>
+    </section>
+
+    <section class="section chapter foundation" id="foundation">
+      <div class="section-inner chapter-grid">
+        <div class="chapter-number reveal" aria-hidden="true">01</div>
+        <div class="chapter-copy reveal delay-1">
+          <p class="eyebrow">Phase one · The foundation</p>
+          <div class="milestone">System Analyst · Hewitt</div>
+          <h2>Learning the business from the <span class="gold">inside out.</span></h2>
+          <p class="lede">My career began as a System Analyst at Hewitt, where technical precision and business understanding became inseparable. Early on, I was selected as one of only ten colleagues to travel to Chennai—an intensive opportunity to learn the business directly from Covansys and help transition clients successfully to Hewitt.</p>
+          <ul class="story-points">
+            <li>Built a strong operational and technical foundation while supporting complex client transitions with care and accountability.</li>
+            <li>Traveled to the United States to resolve highly complex client issues, bringing calm structure to high-stakes situations.</li>
+            <li>Earned multiple recognition awards for dependable delivery, problem-solving, and commitment to client outcomes.</li>
+          </ul>
+        </div>
+        <figure class="visual-card reveal delay-2">
+          <img src="https://placehold.co/760x940/355d78/eaf2f6?text=Foundation+%26+Trust" alt="Placeholder image representing the foundation of a career">
+          <figcaption class="card-label"><b>Where it began</b><span>Systems · clients · accountability</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section chapter leadership" id="leadership">
+      <div class="section-inner chapter-grid">
+        <div class="chapter-number reveal" aria-hidden="true">02</div>
+        <div class="chapter-copy reveal delay-1">
+          <p class="eyebrow">Phase two · Leadership discovered</p>
+          <div class="milestone">Talent Lead · HR</div>
+          <h2>When communication became a <span class="gold">superpower.</span></h2>
+          <p class="lede">After clearing the internal job process for a Talent Lead role, I stepped into HR and recognized a different dimension of my impact: the ability to develop people, build confidence, and connect execution with leadership priorities.</p>
+          <ul class="story-points">
+            <li>My previous manager valued my contribution enough to delay my release by four months, even while promotion and U.S. travel opportunities were offered to retain me.</li>
+            <li>Trained and groomed multiple cohorts, built productive relationships with senior leaders, and independently combined testing and configuration training into a practical learning experience.</li>
+            <li>Revamped the RPO division to streamline hiring and improve outcomes—work recognized with a stakeholder award.</li>
+          </ul>
+        </div>
+        <figure class="visual-card reveal delay-2">
+          <img src="https://placehold.co/760x940/6b879c/f7f9fb?text=People+%26+Potential" alt="Placeholder image representing leadership and talent development">
+          <figcaption class="card-label"><b>Leadership in action</b><span>Coaching · clarity · capability</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section chapter turnaround" id="turnaround">
+      <div class="section-inner chapter-grid">
+        <div class="chapter-number reveal" aria-hidden="true">03</div>
+        <div class="chapter-copy reveal delay-1">
+          <p class="eyebrow">Phase three · The turnaround specialist</p>
+          <div class="milestone">Operations · Critical delivery</div>
+          <h2>Turning a difficult moment into a <span class="gold">defining result.</span></h2>
+          <p class="lede">When high-visibility, business-critical projects needed a steady hand, I was asked to return to Operations. It was an environment where recovery plans had to be practical, trust had to be rebuilt, and every action had to create momentum.</p>
+          <ul class="story-points">
+            <li>Led a highly visible client recovery with disciplined communication, clear ownership, and a relentless focus on what would change the outcome.</li>
+            <li>Moved a client assessment from <strong>RED to GREEN</strong> in only 45 days—a result recognized by leadership with a family fine-dining experience.</li>
+          </ul>
+          <div class="signal" aria-label="Turnaround result">
+            <div class="signal-item"><strong>45</strong><span>Days to recovery</span></div>
+            <div class="signal-item"><strong>RED → GREEN</strong><span>Client status transformed</span></div>
+          </div>
+        </div>
+        <figure class="visual-card reveal delay-2">
+          <img src="https://placehold.co/760x940/143d60/e7d3a4?text=Recovery+%26+Momentum" alt="Placeholder image representing an operational turnaround">
+          <figcaption class="card-label"><b>The recovery mindset</b><span>Visible · critical · delivered</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section modernization" id="modernization">
+      <div class="section-inner">
+        <div class="modern-intro reveal">
+          <div class="chapter-number" aria-hidden="true">04</div>
+          <div>
+            <p class="eyebrow">Phase four · Modernization &amp; AI readiness</p>
+            <h2>Leading the work of <span class="gold">what’s next.</span></h2>
+            <p class="lede">The next chapters placed me at the intersection of program delivery, data modernization, product quality, and team engagement. They also reflect how I continue to operate: hands-on with the details, accountable for the outcome, and always looking for the next improvement.</p>
+          </div>
+        </div>
+
+        <div class="program-grid">
+          <article class="program-card reveal delay-1">
+            <span class="card-index">PSET · CBA Modernization</span>
+            <h3>Modernize with confidence.</h3>
+            <p>Selected by Gurpreet for PSET, I led CBA Thrive and CBA Reimagine end-to-end—earning recognition for quality assurance and on-time delivery. With the Data team under Sonika, I led the Optimus (Connections) program, earned a promotion and the Platinum Award, and program-managed the Cognos-to-QuickSight reporting transition.</p>
+          </article>
+          <article class="program-card care reveal delay-2">
+            <span class="card-index">CarePortal · Product delivery</span>
+            <h3>Build a stronger delivery system.</h3>
+            <p>My CarePortal journey has only just begun. After joining through an interview with Mani and leadership, I introduced stress-testing alignment for every release and launched Communities of Practice to expose product gaps early. I also shared the lessons learned from this work and, in partnership with the DevOps team, helped automate the system—reducing manual effort and creating meaningful cost savings. The F1 team achieved its highest throughput across the last two PIs, while ongoing knowledge sharing and more challenging work kept developers engaged and growing.</p>
+          </article>
+        </div>
+
+        <div class="achievement-row reveal delay-2" aria-label="Modernization outcomes">
+          <div class="achievement"><span class="number">E2E</span><span class="label">Ownership across CBA programs</span></div>
+          <div class="achievement"><span class="number">QA</span><span class="label">Award-winning quality &amp; delivery</span></div>
+          <div class="achievement"><span class="number">F1</span><span class="label">Highest throughput in two PIs</span></div>
+          <div class="achievement"><span class="number">CoP</span><span class="label">Product insight &amp; knowledge sharing</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ask" id="next">
+      <div class="section-inner ask-grid">
+        <div class="chapter-number reveal" aria-hidden="true">05</div>
+        <div class="chapter-copy reveal delay-1">
+          <p class="eyebrow">Phase five · Navigating transition</p>
+          <h2>Seeking support for the <span class="gold">next chapter.</span></h2>
+          <p class="lede">The restructuring has created an unexpected transition point. I share this respectfully and transparently, with deep gratitude for the opportunity to have contributed across so many chapters of the business.</p>
+          <p class="lede">Alongside my own role transition, my spouse lost her job in the first quarter of 2026. We have been navigating this period together, and I have been doing my best to stand beside her while managing our family’s commitments.</p>
+        </div>
+        <aside class="request-panel reveal delay-2" aria-label="Support request">
+          <span class="request-chip">A respectful request</span>
+          <h3>Support that makes a difference.</h3>
+          <p>I have a company-aligned car lease with an outstanding obligation of approximately <strong>₹24 lakhs</strong>. Because of the high interest charges involved in an early settlement, the layoff has created a significant financial burden.</p>
+          <p>I would be grateful if leadership could review my severance compensation with this specific loan settlement in mind, helping to offset this exceptional transition cost.</p>
+          <p>Just as importantly, my passion for this business remains strong. If appropriate, I respectfully request consideration and recommendation for opportunities within the Operations team that joined Alight this month—where my roots, institutional knowledge, and proven turnaround record can create immediate value.</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="section closing" id="conclusion">
+      <div class="closing-inner reveal">
+        <p class="eyebrow">The story continues</p>
+        <h2>This is not the end; this is only the <span class="gold">middle</span> of my story.</h2>
+        <p>I remain ready for the next complex challenge, the next team to empower, and the next outcome worth building together. Thank you for considering both the journey and the possibility ahead.</p>
+        <span class="signature">— Story of 49555 EID</span><br>
+        <a class="back-top" href="#top">Return to the beginning ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const meter = document.querySelector('.scroll-meter');
+    const nav = document.querySelector('.site-nav');
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    const sections = [...document.querySelectorAll('main section[id]')];
+
+    function updateScrollUI() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      meter.style.width = `${scrollable ? (window.scrollY / scrollable) * 100 : 0}%`;
+      nav.classList.toggle('scrolled', window.scrollY > 36);
+    }
+    updateScrollUI();
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .14 });
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+
+    const linkForSection = { foundation: 'foundation', leadership: 'leadership', modernization: 'modernization', next: 'next' };
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || !linkForSection[entry.target.id]) return;
+        navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+      });
+    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+    sections.forEach((section) => activeObserver.observe(section));
+  </script>
+</body>
+</html>
